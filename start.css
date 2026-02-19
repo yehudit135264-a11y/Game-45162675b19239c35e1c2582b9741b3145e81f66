@@ -1,0 +1,166 @@
+/* --- עיצוב כללי ורקע משודרג --- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    text-align: center;
+    /* רקע מדורג רך שנותן תחושת עומק ויוקרה */
+    background: radial-gradient(circle at center, #ffffff 0%, #e0e0e0 100%);
+    background-attachment: fixed;
+    direction: rtl;
+    margin: 0;
+    padding: 20px;
+    color: #333;
+}
+
+h1 {
+    margin-bottom: 30px;
+    font-size: 3rem;
+    color: #2c3e50;
+    text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+}
+
+/* --- מיכלי המשחק --- */
+.game-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.game-wrapper {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+/* --- עיצוב הלוחות (המשחק והפתרון) --- */
+.board,
+.boardsolution {
+    display: grid;
+    gap: 10px;
+    background: rgba(51, 51, 51, 0.9); /* אפקט כהה שמבליט את הצבעים */
+    padding: 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    border: 1px solid rgba(255,255,255,0.1);
+    width: max-content;
+    margin: 0 auto;
+}
+
+/* --- עיצוב התא (הריבוע הדינמי) --- */
+.cell {
+    width: 60px;
+    height: 60px;
+    background-color: white;
+    border-radius: 12px;
+    border: 3px solid rgba(0, 0, 0, 0.1); /* מסגרת עדינה במקום שחור עבה */
+    box-sizing: border-box;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    box-shadow: inset 0 0 10px rgba(0,0,0,0.05);
+}
+
+/* אפקט הצפה מעל תא */
+.cell:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+    filter: brightness(0.9);
+}
+
+/* --- עיצוב החרבות (כפתורי השליטה) --- */
+.sword-btn {
+    width: 50px;
+    height: 50px;
+    border: 3px solid #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.sword-btn:hover {
+    transform: rotate(15deg) scale(1.1);
+}
+
+/* --- מחלקות צבעים עם דרגיינט ובוהק --- */
+.red { 
+    background: linear-gradient(145deg, #ff5f4d, #e74c3c) !important; 
+    box-shadow: 0 0 15px rgba(231, 76, 60, 0.4); 
+}
+.blue { 
+    background: linear-gradient(145deg, #4aa3df, #3498db) !important; 
+    box-shadow: 0 0 15px rgba(52, 152, 219, 0.4); 
+}
+.green { 
+    background: linear-gradient(145deg, #42d681, #2ecc71) !important; 
+    box-shadow: 0 0 15px rgba(46, 204, 113, 0.4); 
+}
+.yellow { 
+    background: linear-gradient(145deg, #f3d13d, #f1c40f) !important; 
+    box-shadow: 0 0 15px rgba(241, 196, 15, 0.4); 
+}
+
+/* --- הודעת ניצחון --- */
+.win-message {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.5);
+    background: linear-gradient(135deg, #4CAF50, #81C784);
+    color: white;
+    padding: 40px 60px;
+    font-size: 40px;
+    font-weight: bold;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 0 30px rgba(0,0,0,0.4);
+    z-index: 1000;
+    opacity: 0;
+    transition: all 0.5s ease;
+}
+
+.win-message.show {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+}
+
+.hidden {
+    display: none;
+}
+
+/* --- עיצוב התוצאה (Score) --- */
+.score {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    padding: 15px 25px;
+    border-radius: 15px;
+    font-weight: bold;
+    font-size: 24px;
+    box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+    z-index: 1000;
+}
+
+/* --- התאמה למסכים קטנים --- */
+@media (max-width: 600px) {
+    .cell {
+        width: 45px;
+        height: 45px;
+    }
+    .sword-btn {
+        width: 35px;
+        height: 35px;
+    }
+    h1 {
+        font-size: 2rem;
+    }
+    .game-container {
+        flex-direction: column;
+        align-items: center;
+    }
+}

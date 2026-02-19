@@ -1,0 +1,47 @@
+/* level.css */
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    background-color: #f4f7f6; /* רקע בהיר ונעים */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    gap: 15px; /* רווח בין הכפתורים */
+}
+
+.level {
+    padding: 15px 30px;
+    font-size: 18px;
+    font-weight: bold;
+    color: white;
+    background-color: #4A90E2; /* כחול נקי */
+    border: none;
+    border-radius: 8px; /* פינות מעוגלות */
+    cursor: pointer;
+    transition: all 0.3s ease; /* אנימציה חלקה לשינויים */
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    outline: none;
+}
+
+/* אפקט במעבר עכבר */
+.level:hover {
+    background-color: #357ABD;
+    transform: translateY(-3px); /* הקפצה קלה למעלה */
+    box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* אפקט בזמן לחיצה */
+.level:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* עיצוב שונה לכל כפתור (אופציונלי - לפי שם) */
+.level[name="1"] { background-color: #2ecc71; } /* ירוק */
+.level[name="2"] { background-color: #3498db; } /* כחול */
+.level[name="3"] { background-color: #9b59b6; } /* סגול */
+.level[name="4"] { background-color: #f39c12; } /* כתום */
+.level[name="5"] { background-color: #e74c3c; } /* אדום */
+

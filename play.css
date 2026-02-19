@@ -1,0 +1,70 @@
+/* עיצוב כללי */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+header {
+    text-align: center;
+    margin-top: 50px;
+    color: #333;
+}
+
+/* מיכל המשחקים */
+.game-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px;
+    padding: 40px;
+    max-width: 1000px;
+}
+
+/* עיצוב הריבועים (הכרטיסיות) */
+.game-card {
+    background-color: #fff;
+    width: 200px;
+    height: 220px;
+    text-decoration: none;
+    color: #333;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    border-radius: 15px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-bottom: 5px solid #ccc;
+}
+
+.game-card:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+}
+
+.icon {
+    font-size: 50px;
+    margin-bottom: 15px;
+}
+
+.game-card h2 {
+    font-size: 1.2rem;
+    margin: 10px 0;
+}
+
+.game-card span {
+    font-size: 0.9rem;
+    color: #007bff;
+    font-weight: bold;
+}
+
+/* צבעים ייחודיים לכל משחק */
+.memory { border-bottom-color: #ffcc00; }
+.bulls-eye { border-bottom-color: #ff4d4d; }
+.swords { border-bottom-color: #4CAF50; }
+.mystery { border-bottom-color: #9c27b0; }
